@@ -1,6 +1,8 @@
 package org.example.controller;
 
+import org.example.dto.UserUpdateDTO;
 import org.example.entity.User;
+import org.example.dto.UserDTO;
 import org.example.service.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
@@ -29,16 +31,17 @@ public class UserController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<User> get(@PathVariable Long id) {
-        return userService.getUser(id)
-                .map(ResponseEntity::ok)
-                .orElse(ResponseEntity.notFound().build());
+    public UserDTO get(@PathVariable Long id) {
+//        return userService.getUser(id)
+//                .map(ResponseEntity::ok)
+//                .orElse(ResponseEntity.notFound().build());
+        return userService.getUserDTO(id);
+        //Update get total user to user dto, avoid password leak
     }
 
     @PutMapping("/{id}")
-    public User update(@PathVariable Long id, @RequestBody User user) {
-        user.setId(id);
-        return userService.updateUser(user);
+    public UserDTO update(@PathVariable Long id, @RequestBody UserUpdateDTO userUpdateDTO) {
+        return userService.updateUser(id, userUpdateDTO);
     }
 
     @DeleteMapping("/{id}")

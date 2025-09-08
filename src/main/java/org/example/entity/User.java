@@ -1,6 +1,7 @@
 package org.example.entity;
 import jakarta.persistence.*;
 import java.time.LocalDateTime;
+import java.math.BigDecimal;
 
 @Entity
 @Table(name = "user")
@@ -18,6 +19,17 @@ public class User {
     private String email;
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
+
+    public BigDecimal getBalance() {
+        return balance;
+    }
+
+    public void setBalance(BigDecimal balance) {
+        this.balance = balance;
+    }
+
+    @Column(nullable = false)
+    private BigDecimal balance = BigDecimal.ZERO;
     public void setUsername(String username) {
         this.username = username;
     }
